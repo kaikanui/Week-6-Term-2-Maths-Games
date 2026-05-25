@@ -1,0 +1,6 @@
+{
+  "name": "Year 1 NZ Math - Week 6",
+  "description": "An interactive, colorful math game for New Zealand Year 1 students focusing on counting, ordering, and the composition of numbers (making 5 and 10). Optimized for touch inputs on iPad landscape orientation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
