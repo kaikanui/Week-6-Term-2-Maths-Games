@@ -29,12 +29,17 @@ const SH_POOL: SplitsQuestion[] = [
   { id: 3, total: 5, visible: 4, hiding: 1, storyText: "We have 5 cute sheep. 4 are jumping on the paddock. How many are inside the wooden barn?" },
   { id: 4, total: 5, visible: 2, hiding: 3, storyText: "5 friendly sheep! 2 are out in the sun. How many are hiding under the shady roof?" },
   { id: 5, total: 5, visible: 5, hiding: 0, storyText: "All 5 sheep are out on the green field! How many are hiding in the barn?" },
+  { id: 6, total: 5, visible: 0, hiding: 5, storyText: "Look! 5 sheep in total, but none are outside in the paddock. How many are staying dry inside the barn?" },
+  { id: 7, total: 5, visible: 2, hiding: 3, storyText: "Keri’s farm is home to 5 fluffy sheep. 2 are enjoying the warm sun. How many are eating inside?" },
   // Splits of 10
-  { id: 6, total: 10, visible: 6, hiding: 4, storyText: "We have 10 sheep total. 6 are playing in the mud. How many are hiding inside?" },
-  { id: 7, total: 10, visible: 8, hiding: 2, storyText: "There are 10 sheep altogether on the farm. 8 are eating hay. How many are hiding?" },
-  { id: 8, total: 10, visible: 5, hiding: 5, storyText: "There are 10 sheep total. 5 are near the fence. How many are hiding in the barn?" },
-  { id: 9, total: 10, visible: 7, hiding: 3, storyText: "Look, 10 woolly lamb friends! 7 are out on the field. How many are inside?" },
-  { id: 10, total: 10, visible: 9, hiding: 1, storyText: "Let us make 10! 9 sheep are drinking water. How many are hiding inside the barn?" }
+  { id: 8, total: 10, visible: 6, hiding: 4, storyText: "We have 10 sheep total. 6 are playing in the mud. How many are hiding inside?" },
+  { id: 9, total: 10, visible: 8, hiding: 2, storyText: "There are 10 sheep altogether on the farm. 8 are eating hay. How many are hiding?" },
+  { id: 10, total: 10, visible: 5, hiding: 5, storyText: "There are 10 sheep total. 5 are near the fence. How many are hiding in the barn?" },
+  { id: 11, total: 10, visible: 7, hiding: 3, storyText: "Look, 10 woolly lamb friends! 7 are out on the field. How many are inside?" },
+  { id: 12, total: 10, visible: 9, hiding: 1, storyText: "Let us make 10! 9 sheep are drinking water. How many are hiding inside the barn?" },
+  { id: 13, total: 10, visible: 4, hiding: 6, storyText: "10 sweet sheep total! 4 are wandering in the hills. How many are resting inside the paddock barn?" },
+  { id: 14, total: 10, visible: 3, hiding: 7, storyText: "We are making a bond of 10! 3 sheep are chewing grass. How many are hiding under the barn roof?" },
+  { id: 15, total: 10, visible: 2, hiding: 8, storyText: "Look at the stars, 10 sheep are home! 2 are visible outside. How many are hiding inside the barn?" }
 ];
 
 export function SheepSplitGame({ onBack, onGameCompleted }: SheepSplitGameProps) {
@@ -50,9 +55,9 @@ export function SheepSplitGame({ onBack, onGameCompleted }: SheepSplitGameProps)
   const [gameFinished, setGameFinished] = useState(false);
 
   useEffect(() => {
-    // Pick 3 from splits of 5 and 2 from splits of 10
-    const pool5 = SH_POOL.filter(q => q.total === 5).sort(() => Math.random() - 0.5).slice(0, 3);
-    const pool10 = SH_POOL.filter(q => q.total === 10).sort(() => Math.random() - 0.5).slice(0, 2);
+    // Pick 5 from splits of 5 and 5 from splits of 10
+    const pool5 = SH_POOL.filter(q => q.total === 5).sort(() => Math.random() - 0.5).slice(0, 5);
+    const pool10 = SH_POOL.filter(q => q.total === 10).sort(() => Math.random() - 0.5).slice(0, 5);
     setQuestions([...pool5, ...pool10]);
   }, []);
 
@@ -357,16 +362,16 @@ export function SheepSplitGame({ onBack, onGameCompleted }: SheepSplitGameProps)
             </p>
 
             {/* Stars summary */}
-            <div className="flex gap-4 justify-center my-6">
-              {[1, 2, 3, 4, 5].map((s, idx) => (
+            <div className="flex gap-2 justify-center my-6 flex-wrap max-w-md mx-auto">
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((s, idx) => (
                 <motion.div
                   initial={{ scale: 0, rotate: -40 }}
                   animate={{ scale: 1, rotate: 0 }}
-                  transition={{ delay: idx * 0.15, type: 'spring' }}
+                  transition={{ delay: idx * 0.08, type: 'spring' }}
                   key={s}
-                  className={`p-1.5 rounded-full border-3 border-[#2D3436] shadow-[2px_2px_0_#2D3436] ${idx < score ? 'text-amber-400 bg-white' : 'text-slate-200 bg-white'}`}
+                  className={`p-1 rounded-full border-2 border-[#2D3436] shadow-[1px_1px_0_#2D3436] ${idx < score ? 'text-amber-400 bg-white' : 'text-slate-200 bg-white'}`}
                 >
-                  <Star size={44} fill={idx < score ? 'currentColor' : 'none'} className={idx < score ? 'drop-shadow-md' : ''} />
+                  <Star size={24} fill={idx < score ? 'currentColor' : 'none'} className={idx < score ? 'drop-shadow-sm' : ''} />
                 </motion.div>
               ))}
             </div>

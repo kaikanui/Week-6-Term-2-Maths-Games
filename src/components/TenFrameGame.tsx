@@ -29,7 +29,15 @@ const TF_POOL: FrameQuestion[] = [
   { id: 4, initialDotsCount: 7, correctAnswer: 3, theme: 'shell', emoji: '🐚' },
   { id: 5, initialDotsCount: 9, correctAnswer: 1, theme: 'star', emoji: '⭐' },
   { id: 6, initialDotsCount: 4, correctAnswer: 6, theme: 'flower', emoji: '🌸' },
-  { id: 7, initialDotsCount: 3, correctAnswer: 7, theme: 'clover', emoji: '🍀' }
+  { id: 7, initialDotsCount: 3, correctAnswer: 7, theme: 'clover', emoji: '🍀' },
+  { id: 8, initialDotsCount: 2, correctAnswer: 8, theme: 'shell', emoji: '🐚' },
+  { id: 9, initialDotsCount: 1, correctAnswer: 9, theme: 'star', emoji: '⭐' },
+  { id: 10, initialDotsCount: 5, correctAnswer: 5, theme: 'flower', emoji: '🌸' },
+  { id: 11, initialDotsCount: 4, correctAnswer: 6, theme: 'shell', emoji: '🐚' },
+  { id: 12, initialDotsCount: 8, correctAnswer: 2, theme: 'clover', emoji: '🍀' },
+  { id: 13, initialDotsCount: 3, correctAnswer: 7, theme: 'flower', emoji: '🌸' },
+  { id: 14, initialDotsCount: 7, correctAnswer: 3, theme: 'star', emoji: '⭐' },
+  { id: 15, initialDotsCount: 6, correctAnswer: 4, theme: 'clover', emoji: '🍀' }
 ];
 
 export function TenFrameGame({ onBack, onGameCompleted }: TenFrameGameProps) {
@@ -46,8 +54,8 @@ export function TenFrameGame({ onBack, onGameCompleted }: TenFrameGameProps) {
   const [gameFinished, setGameFinished] = useState(false);
 
   useEffect(() => {
-    // Pick 5 questions randomly
-    const shuffled = [...TF_POOL].sort(() => Math.random() - 0.5).slice(0, 5);
+    // Pick 10 questions randomly
+    const shuffled = [...TF_POOL].sort(() => Math.random() - 0.5).slice(0, 10);
     setQuestions(shuffled);
   }, []);
 
@@ -359,16 +367,16 @@ export function TenFrameGame({ onBack, onGameCompleted }: TenFrameGameProps) {
             </p>
 
             {/* Stars row summary */}
-            <div className="flex gap-4 justify-center my-6">
-              {[1, 2, 3, 4, 5].map((s, idx) => (
+            <div className="flex gap-2 justify-center my-6 flex-wrap max-w-md mx-auto">
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((s, idx) => (
                 <motion.div
                   initial={{ scale: 0, rotate: -40 }}
                   animate={{ scale: 1, rotate: 0 }}
-                  transition={{ delay: idx * 0.15, type: 'spring' }}
+                  transition={{ delay: idx * 0.08, type: 'spring' }}
                   key={s}
-                  className={`p-1.5 rounded-full border-3 border-[#2D3436] shadow-[2px_2px_0_#2D3436] ${idx < score ? 'text-amber-400 bg-white' : 'text-slate-200 bg-white'}`}
+                  className={`p-1 rounded-full border-2 border-[#2D3436] shadow-[1px_1px_0_#2D3436] ${idx < score ? 'text-amber-400 bg-white' : 'text-slate-200 bg-white'}`}
                 >
-                  <Star size={44} fill={idx < score ? 'currentColor' : 'none'} className={idx < score ? 'drop-shadow-md' : ''} />
+                  <Star size={24} fill={idx < score ? 'currentColor' : 'none'} className={idx < score ? 'drop-shadow-sm' : ''} />
                 </motion.div>
               ))}
             </div>

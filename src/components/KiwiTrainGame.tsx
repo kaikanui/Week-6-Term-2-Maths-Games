@@ -119,6 +119,65 @@ const QUESTIONS_POOL: Question[] = [
       { id: 1, value: 8, color: 'bg-sky-300' },
       { id: 2, value: 3, color: 'bg-purple-300' }
     ]
+  },
+  {
+    id: 10,
+    type: 'sequence',
+    instruction: 'Complete the Kiwi Train track! What number is missing?',
+    sequenceList: [4, 5, '?', 7, 8],
+    correctAnswer: 6,
+    options: [5, 6, 7]
+  },
+  {
+    id: 11,
+    type: 'backwards',
+    instruction: 'Help! Kiri is rolling backward down the hill! 5, 4, 3...',
+    sequenceList: [5, 4, 3, '?', 1],
+    correctAnswer: 2,
+    options: [1, 2, 3]
+  },
+  {
+    id: 12,
+    type: 'count',
+    instruction: 'Count the beautiful NZ kowhai flowers! How many are there?',
+    correctAnswer: 7,
+    options: [6, 7, 8],
+    countObjects: [
+      { id: 1, emoji: '🌸', x: 20, y: 25 },
+      { id: 2, emoji: '🌸', x: 50, y: 15 },
+      { id: 3, emoji: '🌸', x: 75, y: 25 },
+      { id: 4, emoji: '🌸', x: 30, y: 50 },
+      { id: 5, emoji: '🌸', x: 60, y: 45 },
+      { id: 6, emoji: '🌸', x: 15, y: 70 },
+      { id: 7, emoji: '🌸', x: 45, y: 70 }
+    ]
+  },
+  {
+    id: 13,
+    type: 'order',
+    instruction: 'Tap these juicy blueberries from SMALLEST to BIGGEST numbers!',
+    correctAnswer: [2, 7, 9],
+    orderItems: [
+      { id: 0, value: 7, color: 'bg-indigo-400' },
+      { id: 1, value: 2, color: 'bg-blue-400' },
+      { id: 2, value: 9, color: 'bg-violet-400' }
+    ]
+  },
+  {
+    id: 14,
+    type: 'sequence',
+    instruction: 'Help! Carriage number 2 took off! Replace the missing carriage.',
+    sequenceList: [1, '?', 3, 4, 5],
+    correctAnswer: 2,
+    options: [2, 3, 4]
+  },
+  {
+    id: 15,
+    type: 'backwards',
+    instruction: 'The express train is going backward! What number is missing?',
+    sequenceList: [9, 8, '?', 6, 5],
+    correctAnswer: 7,
+    options: [6, 7, 8]
   }
 ];
 
@@ -140,9 +199,9 @@ export function KiwiTrainGame({ onBack, onGameCompleted }: KiwiTrainGameProps) {
 
   // Initialize questions
   useEffect(() => {
-    // Pick 5 random questions
+    // Pick 10 random questions
     const shuffled = [...QUESTIONS_POOL].sort(() => Math.random() - 0.5);
-    setQuestions(shuffled.slice(0, 5));
+    setQuestions(shuffled.slice(0, 10));
   }, []);
 
   if (questions.length === 0) {
@@ -550,16 +609,16 @@ export function KiwiTrainGame({ onBack, onGameCompleted }: KiwiTrainGameProps) {
             </p>
 
             {/* Level Score visual stars row */}
-            <div className="flex gap-4 justify-center my-6">
-              {[1, 2, 3, 4, 5].map((s, idx) => (
+            <div className="flex gap-2 justify-center my-6 flex-wrap max-w-md mx-auto">
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((s, idx) => (
                 <motion.div
                   initial={{ scale: 0, rotate: -40 }}
                   animate={{ scale: 1, rotate: 0 }}
-                  transition={{ delay: idx * 0.15, type: 'spring' }}
+                  transition={{ delay: idx * 0.08, type: 'spring' }}
                   key={s}
-                  className={`p-1.5 rounded-full border-3 border-[#2D3436] shadow-[2px_2px_0_#2D3436] ${idx < correctAnswersCount ? 'text-amber-400 bg-white' : 'text-slate-200 bg-white'}`}
+                  className={`p-1 rounded-full border-2 border-[#2D3436] shadow-[1px_1px_0_#2D3436] ${idx < correctAnswersCount ? 'text-amber-400 bg-white' : 'text-slate-200 bg-white'}`}
                 >
-                  <Star size={44} fill={idx < correctAnswersCount ? 'currentColor' : 'none'} className={idx < correctAnswersCount ? 'drop-shadow-md' : ''} />
+                  <Star size={24} fill={idx < correctAnswersCount ? 'currentColor' : 'none'} className={idx < correctAnswersCount ? 'drop-shadow-sm' : ''} />
                 </motion.div>
               ))}
             </div>

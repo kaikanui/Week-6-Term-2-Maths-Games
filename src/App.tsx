@@ -12,6 +12,7 @@ import { KiwiTrainGame } from './components/KiwiTrainGame';
 import { SheepSplitGame } from './components/SheepSplitGame';
 import { TenFrameGame } from './components/TenFrameGame';
 import { StickerBook } from './components/StickerBook';
+import { DailyMathChallengeGame } from './components/DailyMathChallengeGame';
 import { playTap, toggleMute, getMuted, playSuccess } from './utils/audio';
 
 export default function App() {
@@ -48,8 +49,8 @@ export default function App() {
     // Add cumulative score stars
     setTotalStars((prev) => prev + scoreBonus);
 
-    // Pick a locked sticker to unlock
-    const lockedStickers = ALL_STICKERS.filter((s) => !unlockedStickerIds.includes(s.id));
+    // Pick a locked sticker to unlock (excluding rare golden kiwi)
+    const lockedStickers = ALL_STICKERS.filter((s) => s.id !== 'golden_kiwi' && !unlockedStickerIds.includes(s.id));
 
     if (lockedStickers.length > 0) {
       const luckySticker = lockedStickers[Math.floor(Math.random() * lockedStickers.length)];
@@ -62,6 +63,23 @@ export default function App() {
       }, 300);
     } else {
       // All stickers unlocked! Greet anyway.
+      setMode('home');
+    }
+  };
+
+  const handleChallengeCompleted = () => {
+    // Reward stars for bonus daily challenge
+    setTotalStars((prev) => prev + 15);
+
+    // Explicitly unlock the exclusive rare golden kiwi stamp
+    if (!unlockedStickerIds.includes('golden_kiwi')) {
+      setUnlockedStickerIds((prev) => [...prev, 'golden_kiwi']);
+      setShowUnlockModal('golden_kiwi');
+      setTimeout(() => {
+        playSuccess();
+      }, 300);
+    } else {
+      // If already unlocked, just return home gracefully
       setMode('home');
     }
   };
@@ -193,14 +211,41 @@ export default function App() {
                 Counting & Sequence Ordering (Chapter 2) • Composition of 5 & 10
               </p>
 
-              {/* Welcoming Kiri Kiwi Characters Row */}
-              <div className="flex bg-white p-4 rounded-3xl border-4 border-[#2D3436] shadow-[4px_4px_0_#2D3436] max-w-xl mt-4 relative items-center gap-4">
-                <div className="text-5xl animate-bounce [animation-duration:3s]">🥝</div>
-                <div className="text-left">
-                  <span className="text-[#00B894] font-extrabold uppercase text-[10px] tracking-widest font-mono">Kia Ora Kids!</span>
-                  <p className="text-[#2D3436] text-sm font-bold leading-snug">
-                    Kia ora! Welcome to your math safari. Choose a game card below to collect stars and win custom NZ stamp stickers!
-                  </p>
+              {/* Welcoming characters and Daily Challenge row */}
+              <div className="flex flex-col md:flex-row gap-4 mt-3 max-w-4xl w-full justify-center">
+                {/* Welcoming Kiri Kiwi Characters Row */}
+                <div className="flex-1 flex bg-white p-4 rounded-3xl border-4 border-[#2D3436] shadow-[4px_4px_0_#2D3436] relative items-center gap-4 text-left">
+                  <div className="text-5xl animate-bounce [animation-duration:3s]">🥝</div>
+                  <div>
+                    <span className="text-[#00B894] font-extrabold uppercase text-[10px] tracking-widest font-mono">Kia Ora Kids!</span>
+                    <p className="text-[#2D3436] text-sm font-bold leading-snug">
+                      Kia ora! Welcome to your math safari. Choose a game card below to collect stars and win custom NZ stamp stickers!
+                    </p>
+                  </div>
+                </div>
+
+                {/* Daily Math Challenge Special Event Card */}
+                <div className="flex-1 flex bg-[#FFEAA7] p-4 rounded-3xl border-4 border-[#2D3436] shadow-[4px_4px_0_#2D3436] relative items-center justify-between gap-3 text-left">
+                  <div className="text-4xl animate-pulse">👑</div>
+                  <div className="flex-1">
+                    <span className="text-[#D63031] font-extrabold uppercase text-[10px] tracking-widest font-mono flex items-center gap-1.5">
+                      <span>📅 Daily Math Challenge</span>
+                      <span className="relative flex h-2 w-2">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D63031] opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#D63031]"></span>
+                      </span>
+                    </span>
+                    <p className="text-[#2D3436] text-xs font-bold leading-snug mb-2">
+                      Solve 3 quick mixed questions to earn the rare, exclusive Golden Kiwi stamp!
+                    </p>
+                    <button
+                      onClick={() => { playTap(); setMode('daily-challenge'); }}
+                      id="btn-play-daily-challenge"
+                      className="px-4 py-1.5 bg-white text-[#2D3436] hover:bg-[#FF7675] hover:text-white rounded-full font-display font-black border-2 border-[#2D3436] shadow-[2px_2px_0_#2D3436] active:translate-y-0.5 active:shadow-[1px_1px_0_#2D3436] transition-all text-xs cursor-pointer flex items-center gap-1"
+                    >
+                      <span>Play Challenge ➔</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -364,6 +409,22 @@ export default function App() {
             <StickerBook
               unlockedIds={unlockedStickerIds}
               onBack={() => { playTap(); setMode('home'); }}
+            />
+          </motion.div>
+        )}
+
+        {/* Daily Math Challenge Game Mode */}
+        {mode === 'daily-challenge' && (
+          <motion.div
+            key="game-daily-challenge"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="w-full"
+          >
+            <DailyMathChallengeGame
+              onBack={() => { playTap(); setMode('home'); }}
+              onChallengeCompleted={handleChallengeCompleted}
             />
           </motion.div>
         )}

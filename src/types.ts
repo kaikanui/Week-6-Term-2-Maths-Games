@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-export type GameMode = 'home' | 'kiwi-train' | 'sheep-split' | 'ten-frame' | 'sticker-play';
+export type GameMode = 'home' | 'kiwi-train' | 'sheep-split' | 'ten-frame' | 'sticker-play' | 'daily-challenge';
 
 export interface Sticker {
   id: string;
@@ -30,7 +30,8 @@ export const ALL_STICKERS: Sticker[] = [
   { id: 'rugby', emoji: '🏉', label: 'Rugby Ball', color: 'bg-orange-100 border-orange-300' },
   { id: 'star', emoji: '⭐', label: 'Bright Star', color: 'bg-yellow-200 border-yellow-400' },
   { id: 'butterfly', emoji: '🦋', label: 'Monarch', color: 'bg-pink-100 border-pink-300' },
-  { id: 'honey', emoji: '🍯', label: 'Manuka Honey', color: 'bg-amber-200 border-amber-400' }
+  { id: 'honey', emoji: '🍯', label: 'Manuka Honey', color: 'bg-amber-200 border-amber-400' },
+  { id: 'golden_kiwi', emoji: '👑🥝', label: 'Golden Kiwi Cup', color: 'bg-yellow-300 border-yellow-500 animate-pulse' }
 ];
 
 export interface PlayerStats {
